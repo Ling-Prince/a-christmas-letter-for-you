@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#040c19">
+<meta name="format-detection" content="telephone=no">
+<title>A Christmas Letter for Hamed</title>
+<meta name="description" content="A few warm words for Hamed, folded into an envelope on a snowy night. Tap to open your gift.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Christmas Letter">
+<meta property="og:title" content="A Christmas Letter for Hamed">
+<meta property="og:description" content="A few warm words for Hamed, folded into an envelope on a snowy night. Tap to open your gift.">
+<meta property="og:url" content="https://ling-prince.github.io/a-christmas-letter-for-you/hamed/">
+<meta property="og:image" content="https://ling-prince.github.io/a-christmas-letter-for-you/hamed/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="A cream envelope sealed with red wax on a snowy midnight-blue background, with a golden crescent moon.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Christmas Letter for Hamed">
+<meta name="twitter:description" content="A few warm words for Hamed, folded into an envelope on a snowy night. Tap to open your gift.">
+<meta name="twitter:image" content="https://ling-prince.github.io/a-christmas-letter-for-you/hamed/cover.jpg">
+<meta itemprop="image" content="https://ling-prince.github.io/a-christmas-letter-for-you/hamed/cover.jpg">
+<style>
+  :root {
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    --latin: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    --gold: #d9b97d;
+    --gold-soft: #ecd7b0;
+    --cream: #f8efdf;
+    --red: #a51f27;
+    --red-deep: #7d141d;
+    --paper: #fbf5e8;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
+  body {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #040c19;
+    color: var(--cream);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overscroll-behavior: none;
+  }
+
+  body.letter-open {
+    overflow: hidden;
+  }
+
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  button:focus {
+    outline: none;
+  }
+
+  button:focus-visible {
+    outline: 2px solid rgba(236, 206, 151, 0.95);
+    outline-offset: 4px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* ---------- Night sky ---------- */
+
+  .sky {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(115% 85% at 50% 6%, #1c3e62 0%, #112c4c 28%, #0a1d35 52%, #061326 77%, #030914 100%);
+  }
+
+  .sky::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    background: radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(1, 5, 13, 0.38) 100%);
+  }
+
+  .stars,
+  .snowfield {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+  }
+
+  .stars {
+    z-index: 1;
+  }
+
+  .star {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: #fff3dc;
+    box-shadow: 0 0 6px rgba(255, 235, 200, 0.55);
+    animation: twinkle 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.18; transform: scale(0.82); }
+    to { opacity: 0.9; transform: scale(1.08); }
+  }
+
+  .warm-glow {
+    position: absolute;
+    left: 50%;
+    bottom: -32%;
+    z-index: 0;
+    width: 160%;
+    height: 64%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 177, 96, 0.32) 0%, rgba(255, 155, 78, 0.13) 31%, rgba(255, 146, 74, 0.035) 54%, transparent 72%);
+  }
+
+  .snowfield {
+    z-index: 2;
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -8vh;
+    display: block;
+    line-height: 1;
+    color: #fff9ed;
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", sans-serif;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes snowfall {
+    0% { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+    100% { transform: translate3d(var(--drift, 0px), 112vh, 0) rotate(300deg); }
+  }
+
+  /* ---------- Intro / envelope ---------- */
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 22px 18px;
+    padding: max(22px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  }
+
+  .intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    transition: opacity 0.45s ease, transform 0.52s cubic-bezier(0.22, 0.8, 0.25, 1), visibility 0s linear 0s;
+    will-change: transform, opacity;
+  }
+
+  .intro.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.82) translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 0.8, 0.25, 1), visibility 0s linear 0.52s;
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 12px;
+    color: var(--gold-soft);
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.34em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .masthead::before,
+  .masthead::after {
+    content: "";
+    display: block;
+    width: clamp(28px, 9vw, 52px);
+    height: 1px;
+  }
+
+  .masthead::before {
+    background: linear-gradient(90deg, transparent, rgba(222, 188, 128, 0.5));
+  }
+
+  .masthead::after {
+    background: linear-gradient(90deg, rgba(222, 188, 128, 0.5), transparent);
+  }
+
+  .page-title {
+    margin: 12px 0 0;
+    color: #f8eedb;
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    line-height: 1.25;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .page-subtitle {
+    margin: 8px 0 26px;
+    color: rgba(244, 231, 209, 0.68);
+    font-size: clamp(12px, 3.4vw, 14px);
+    font-style: italic;
+    letter-spacing: 0.035em;
+    line-height: 1.8;
+  }
+
+  .envelope-button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 16px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .envelope-button:focus-visible {
+    outline-offset: 8px;
+  }
+
+  .envelope {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 0;
+    padding-bottom: 64%;
+    perspective: 900px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .env-body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 9px;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(226, 194, 132, 0.48) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 70% 65%, rgba(226, 194, 132, 0.3) 0 1px, transparent 1.6px),
+      linear-gradient(155deg, #214e40 0%, #12382d 55%, #0a281f 100%);
+    background-size: 34px 34px, 51px 51px, 100% 100%;
+    box-shadow:
+      0 26px 46px -18px rgba(0, 0, 0, 0.7),
+      0 12px 20px -12px rgba(0, 0, 0, 0.5),
+      0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .env-front {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    display: block;
+    background-color: #f5ecd8;
+    background-image:
+      repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(22deg, rgba(122, 88, 48, 0.03) 0 1px, transparent 1px 4px),
+      linear-gradient(145deg, #fffaef 0%, #f5ead6 58%, #eadbc2 100%);
+    clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+    -webkit-clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .env-front::before,
+  .env-front::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 42%;
+    pointer-events: none;
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.6px), rgba(113, 79, 43, 0.22) calc(50% - 0.2px), rgba(255, 255, 255, 0.35) 50%, transparent calc(50% + 0.7px));
+  }
+
+  .env-front::before {
+    left: 0;
+  }
+
+  .env-front::after {
+    right: 0;
+    background: linear-gradient(to bottom left, transparent calc(50% - 0.6px), rgba(113, 79, 43, 0.22) calc(50% - 0.2px), rgba(255, 255, 255, 0.35) 50%, transparent calc(50% + 0.7px));
+  }
+
+  .env-flap-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    display: block;
+    width: 100%;
+    height: 42%;
+    perspective: 900px;
+    -webkit-perspective: 900px;
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    transform-origin: 50% 0%;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 0.64s cubic-bezier(0.36, 0.06, 0.2, 1) 0.03s;
+    will-change: transform;
+  }
+
+  .envelope.is-opening .env-flap {
+    transform: rotateX(-176deg);
+  }
+
+  .envelope:not(.is-opening) .env-flap {
+    transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .flap-face {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  .flap-front {
+    background-color: #f7efdf;
+    background-image:
+      repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(22deg, rgba(122, 88, 48, 0.03) 0 1px, transparent 1px 4px),
+      linear-gradient(165deg, #fffaf0 0%, #f5ead6 60%, #ecdfc8 100%);
+  }
+
+  .flap-back {
+    transform: rotateY(180deg);
+    background-color: #14392e;
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(226, 194, 132, 0.45) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 70% 60%, rgba(226, 194, 132, 0.3) 0 1px, transparent 1.6px),
+      linear-gradient(160deg, #214e3f 0%, #0f2f26 70%, #08231c 100%);
+    background-size: 30px 30px, 46px 46px, 100% 100%;
+  }
+
+  .env-seal {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(54px, 15.5vw, 66px);
+    height: clamp(54px, 15.5vw, 66px);
+    border-radius: 47% 53% 49% 51% / 52% 48% 52% 48%;
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255, 184, 160, 0.85) 0%, rgba(255, 184, 160, 0) 35%),
+      radial-gradient(circle at 50% 50%, #bc3438 0%, #9e1e27 48%, #7b111a 100%);
+    box-shadow:
+      inset 0 2px 2px rgba(255, 185, 158, 0.5),
+      inset 0 -4px 7px rgba(57, 5, 10, 0.55),
+      0 0 0 1px rgba(104, 12, 20, 0.7),
+      0 5px 10px rgba(10, 14, 16, 0.38);
+    font-size: clamp(22px, 6.2vw, 30px);
+    line-height: 1;
+    transform: translate(-50%, -50%) rotate(-7deg);
+    transition: opacity 0.35s ease 0.18s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s;
+  }
+
+  .env-seal::before {
+    content: "";
+    position: absolute;
+    top: 9%;
+    right: 9%;
+    bottom: 9%;
+    left: 9%;
+    border: 1px solid rgba(255, 222, 189, 0.46);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px rgba(99, 12, 20, 0.2);
+    pointer-events: none;
+  }
+
+  .seal-tree {
+    position: relative;
+    z-index: 1;
+    display: block;
+    line-height: 1;
+    transform: translateY(-1px);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+  }
+
+  .envelope.is-opening .env-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.14) rotate(9deg);
+    transition: opacity 0.2s ease, transform 0.28s ease;
+  }
+
+  .env-stamp {
+    position: absolute;
+    right: 7%;
+    bottom: 11%;
+    z-index: 5;
+    width: 17%;
+    height: 0;
+    padding-bottom: 23%;
+    background: #fcf5e6;
+    box-shadow: 0 3px 7px rgba(34, 22, 12, 0.26);
+    transform: rotate(2deg);
+  }
+
+  .stamp-inner {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
+    left: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 235, 200, 0.36);
+    background: linear-gradient(165deg, #b32a31 0%, #8d1a24 100%);
+    color: #f7e9cf;
+  }
+
+  .stamp-word {
+    display: block;
+    font-family: var(--sans);
+    font-size: clamp(4.4px, 1.32vw, 6px);
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1.2;
+  }
+
+  .stamp-number {
+    display: block;
+    margin: 1px 0;
+    font-family: var(--latin);
+    font-size: clamp(13px, 4.2vw, 20px);
+    line-height: 1;
+  }
+
+  .env-postmark {
+    position: absolute;
+    right: 23.5%;
+    bottom: 17%;
+    z-index: 6;
+    display: block;
+    width: 16.5%;
+    height: 0;
+    padding-bottom: 16.5%;
+    border: 1px solid rgba(105, 74, 46, 0.32);
+    border-radius: 50%;
+    color: rgba(98, 69, 43, 0.45);
+    font-family: var(--sans);
+    font-size: clamp(6px, 1.65vw, 8px);
+    line-height: 1.35;
+    letter-spacing: 0.07em;
+    text-align: center;
+    transform: rotate(-11deg);
+    pointer-events: none;
+  }
+
+  .env-postmark > span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+
+  .env-recipient {
+    position: absolute;
+    left: 8.5%;
+    bottom: 12%;
+    z-index: 7;
+    display: block;
+    max-width: 46%;
+    color: #423023;
+    font-family: var(--serif);
+    font-size: clamp(20px, 5.3vw, 26px);
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .env-recipient::before {
+    content: "";
+    display: block;
+    width: 1.6em;
+    height: 1px;
+    margin-bottom: 0.55em;
+    background: linear-gradient(90deg, rgba(120, 82, 44, 0.55), transparent);
+  }
+
+  .open-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 22px;
+    padding: 11px 23px;
+    border: 1px solid rgba(220, 187, 130, 0.32);
+    border-radius: 999px;
+    background: rgba(7, 17, 32, 0.18);
+    box-shadow: inset 0 0 24px rgba(210, 170, 110, 0.04);
+    color: rgba(248, 236, 214, 0.9);
+    font-family: var(--sans);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .open-hint::before {
+    content: "✦";
+    margin-right: 9px;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .footnote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 26px 0 0;
+    color: rgba(233, 213, 179, 0.45);
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    line-height: 1.4;
+  }
+
+  .footnote .footnote-star {
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .noscript-note {
+    max-width: 300px;
+    margin: 20px auto 0;
+    color: rgba(248, 236, 214, 0.82);
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    line-height: 1.7;
+  }
+
+  @media (hover: hover) {
+    .round-btn:hover {
+      background: rgba(255, 244, 224, 0.16);
+      border-color: rgba(249, 231, 203, 0.55);
+    }
+
+    .envelope-button:hover .open-hint {
+      background: rgba(18, 32, 48, 0.38);
+      border-color: rgba(226, 194, 138, 0.48);
+    }
+  }
+
+  /* ---------- Letter ---------- */
+
+  .letter-layer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 14px;
+    padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.32s ease, visibility 0s linear 0.36s;
+  }
+
+  .letter-layer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: radial-gradient(ellipse at 50% 42%, rgba(7, 18, 34, 0.3) 0%, rgba(3, 9, 18, 0.75) 100%);
+  }
+
+  .letter-layer.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.32s ease, visibility 0s linear 0s;
+  }
+
+  .letter-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 430px;
+    height: min(86vh, 760px);
+    height: min(86dvh, 760px);
+    max-height: 100%;
+    overflow: hidden;
+    border-radius: 7px;
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(126, 92, 54, 0.026) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(126, 92, 54, 0.018) 0 1px, transparent 1px 5px),
+      radial-gradient(ellipse at 50% 0%, #fffdf7 0%, #fbf4e6 55%, #f4ead7 100%);
+    box-shadow:
+      0 32px 70px rgba(0, 0, 0, 0.55),
+      0 10px 24px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    transform: scale(0.8) translateY(18px);
+    transition: transform 0.55s cubic-bezier(0.18, 0.82, 0.25, 1), opacity 0.34s ease;
+    will-change: transform, opacity;
+  }
+
+  .letter-layer.is-open .letter-card {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .letter-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 58px;
+    border-bottom: 1px solid rgba(226, 188, 128, 0.65);
+    background: linear-gradient(180deg, #b73138 0%, #9e2029 56%, #8d1822 100%);
+    box-shadow: 0 3px 8px rgba(91, 17, 22, 0.22);
+    color: #f8e9ce;
+  }
+
+  .letter-bar-title {
+    display: block;
+    font-family: var(--latin);
+    font-size: clamp(17px, 5vw, 21px);
+    font-weight: 400;
+    letter-spacing: 0.11em;
+    line-height: 1;
+    text-shadow: 0 1px 1px rgba(60, 8, 12, 0.35);
+    white-space: nowrap;
+  }
+
+  .round-btn {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border: 1px solid rgba(249, 231, 203, 0.34);
+    border-radius: 50%;
+    background: rgba(255, 244, 224, 0.08);
+    color: #f9ecd4;
+    font-family: var(--latin);
+    line-height: 1;
+    transform: translateY(-50%);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .round-btn:active {
+    background: rgba(255, 244, 224, 0.18);
+    transform: translateY(-50%) scale(0.92);
+  }
+
+  .round-btn:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .music-btn {
+    left: 10px;
+  }
+
+  .close-btn {
+    right: 10px;
+    padding-bottom: 2px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 26px;
+  }
+
+  .music-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 20px;
+    height: 16px;
+    gap: 2px;
+  }
+
+  .music-bars i {
+    display: block;
+    width: 2.5px;
+    height: 8px;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: 50% 100%;
+    animation: bars 0.9s ease-in-out infinite alternate;
+  }
+
+  .music-bars i:nth-child(2) {
+    height: 14px;
+    animation-delay: -0.3s;
+  }
+
+  .music-bars i:nth-child(3) {
+    height: 10px;
+    animation-delay: -0.55s;
+  }
+
+  @keyframes bars {
+    from { transform: scaleY(0.45); }
+    to { transform: scaleY(1); }
+  }
+
+  .music-btn[aria-pressed="true"] .music-bars {
+    display: flex;
+  }
+
+  .music-btn[aria-pressed="true"] .music-off {
+    display: none;
+  }
+
+  .music-btn[aria-pressed="false"] .music-bars {
+    display: none;
+  }
+
+  .music-btn[aria-pressed="false"] .music-off {
+    position: relative;
+    display: inline-block;
+    font-size: 22px;
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+
+  .music-btn[aria-pressed="false"] .music-off::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -1px;
+    width: 22px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: rotate(-42deg);
+    opacity: 0.9;
+  }
+
+  .letter-scroll {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 26px 25px 28px;
+    outline: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(152, 48, 53, 0.38) rgba(152, 48, 53, 0.05);
+  }
+
+  .letter-scroll:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(179, 44, 52, 0.25);
+  }
+
+  .letter-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .letter-scroll::-webkit-scrollbar-track {
+    background: rgba(152, 48, 53, 0.05);
+  }
+
+  .letter-scroll::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(152, 48, 53, 0.36);
+  }
+
+  .salutation {
+    margin: 0 0 16px;
+    color: #3d2c22;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.7;
+  }
+
+  .letter-body p {
+    margin: 0 0 15px;
+    color: #4b3a2e;
+    font-size: clamp(15px, 4.05vw, 16.5px);
+    letter-spacing: 0.002em;
+    line-height: 1.9;
+    text-align: left;
+    text-indent: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .letter-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .letter-signature {
+    margin: 26px 0 0;
+    color: #4b3a2e;
+    font-size: 15.5px;
+    letter-spacing: 0.01em;
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  .letter-signature::before {
+    content: "✦";
+    display: block;
+    margin: 2px 0 18px;
+    color: #c59e60;
+    font-size: 12px;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .letter-signature span {
+    display: inline-block;
+    margin-top: 4px;
+    color: #8a6e58;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .snow-watermark {
+    position: absolute;
+    top: 62px;
+    right: -42px;
+    z-index: 0;
+    display: block;
+    width: clamp(150px, 40vw, 190px);
+    height: clamp(150px, 40vw, 190px);
+    transform: rotate(13deg);
+    pointer-events: none;
+  }
+
+  .snow-watermark i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 50%;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 5px;
+    background: rgba(165, 36, 44, 0.085);
+    transform-origin: 0 50%;
+  }
+
+  .snow-watermark i:nth-child(1) { transform: rotate(0deg); }
+  .snow-watermark i:nth-child(2) { transform: rotate(60deg); }
+  .snow-watermark i:nth-child(3) { transform: rotate(120deg); }
+  .snow-watermark i:nth-child(4) { transform: rotate(180deg); }
+  .snow-watermark i:nth-child(5) { transform: rotate(240deg); }
+  .snow-watermark i:nth-child(6) { transform: rotate(300deg); }
+
+  .snow-watermark i::before,
+  .snow-watermark i::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    width: 28%;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(165, 36, 44, 0.085);
+    transform-origin: 0 50%;
+  }
+
+  .snow-watermark i::before {
+    transform: translateY(-50%) rotate(55deg);
+  }
+
+  .snow-watermark i::after {
+    transform: translateY(-50%) rotate(-55deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snowflake,
+    .star,
+    .music-bars i {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .env-recipient {
+      max-width: 50%;
+      font-size: 17px;
+      letter-spacing: 0.005em;
+    }
+
+    .masthead {
+      font-size: 9px;
+      letter-spacing: 0.24em;
+    }
+
+    .open-hint {
+      padding: 10px 16px;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+    }
+
+    .letter-scroll {
+      padding: 22px 20px 24px;
+    }
+
+    .round-btn {
+      width: 40px;
+      height: 40px;
+    }
+
+    .music-btn {
+      left: 7px;
+    }
+
+    .close-btn {
+      right: 7px;
+    }
+  }
+</style>
+<noscript>
+  <style>
+    .open-hint { display: none !important; }
+    .envelope-button { cursor: default; pointer-events: none; }
+  </style>
+</noscript>
+</head>
+<body>
+
+<div class="wechat-share-seed" style="display:none;" aria-hidden="true">
+  <img src="share-thumb.jpg" alt="" width="300" height="300">
+</div>
+
+<div class="sky" aria-hidden="true">
+  <div class="stars" id="starfield"></div>
+  <div class="warm-glow"></div>
+  <div class="snowfield" id="snowfield"></div>
+</div>
+
+<main class="stage">
+  <section class="intro" id="intro" aria-labelledby="pageTitle">
+    <div class="masthead">WITH LOVE AND GRATITUDE</div>
+    <h1 class="page-title" id="pageTitle">A Christmas Letter</h1>
+    <p class="page-subtitle">A few words, folded into a letter on a snowy night.</p>
+
+    <button class="envelope-button" id="openEnvelopeBtn" type="button" aria-label="Open the envelope">
+      <span class="envelope" id="envelope" aria-hidden="true">
+        <span class="env-body">
+          <span class="env-front"></span>
+        </span>
+        <span class="env-flap-wrap">
+          <span class="env-flap">
+            <span class="flap-face flap-front"></span>
+            <span class="flap-face flap-back"></span>
+          </span>
+        </span>
+        <span class="env-stamp">
+          <span class="stamp-inner">
+            <span class="stamp-word">CHRISTMAS</span>
+            <span class="stamp-number">25</span>
+            <span class="stamp-word">DEC</span>
+          </span>
+        </span>
+        <span class="env-postmark"><span>25 DEC<br>2026</span></span>
+        <!-- EDIT: recipient -->
+        <span class="env-recipient" id="envRecipient">To Hamed</span>
+        <span class="env-seal"><span class="seal-tree">🎄</span></span>
+      </span>
+      <span class="open-hint">Tap to open your gift</span>
+    </button>
+
+    <noscript>
+      <p class="noscript-note">This interactive letter needs JavaScript to open. Please open this file in Safari or Chrome.</p>
+    </noscript>
+
+    <p class="footnote"><span>FOR YOU</span><span class="footnote-star">✦</span><span>MERRY CHRISTMAS</span></p>
+  </section>
+</main>
+
+<div class="letter-layer" id="letterLayer" aria-hidden="true">
+  <article class="letter-card" id="letterCard" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <header class="letter-bar">
+      <button class="round-btn music-btn" id="musicBtn" type="button" aria-label="Play Christmas music" aria-pressed="false" data-playing="false">
+        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="music-off" aria-hidden="true">♪</span>
+      </button>
+      <span class="letter-bar-title" id="letterTitle">Merry Christmas</span>
+      <button class="round-btn close-btn" id="closeBtn" type="button" aria-label="Close the letter">
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="letter-scroll" id="letterScroll" tabindex="0" aria-label="Letter text">
+      <!-- EDIT: salutation -->
+      <p class="salutation" id="letterSalutation">Dear Hamed,</p>
+
+      <!-- EDIT: letter body (replace with your own message) -->
+      <div class="letter-body" id="letterContent">
+        <p>I chose your class to improve my oral English, and I feel lucky to have made that choice. Your class has changed me a lot.</p>
+        <p>I could hardly say a single sentence fluently in our first class, for I had hardly ever practised speaking English before. It was a shame that I seldom spoke English in or outside class. So maybe I made only a little progress during the first two months, but I made many friends during that time. And it was thanks to you that I got to meet her, even though we weren’t partners. It was a happy and unforgettable experience, and it was a first for both of us. You taught us to just say how we feel when we have a crush on someone. I don’t think I’ve quite managed to do that yet, but she showed me how powerful it can be to express those feelings. Though we didn’t continue the relationship, she thought things through very rationally, and I’ve learned a lot from the experience. When I have genuine feelings for someone, I need to take more initiative and just express what I think, feel and expect.</p>
+        <p>To be honest, I spent a long time preparing for the role-play performance. I knew it was a risk, but I chose to play Elon Musk because I wanted to challenge myself. I read a biography of Musk, talked with AI to practise my speaking every day for a week and prepared a list of fifty questions that my classmates might ask me. Unfortunately, no one asked any of them during the live performance. I was seized by anxiety, so I may have performed badly.</p>
+        <p>Four months ago, I could hardly say a single sentence fluently in English. And now here I am, writing to you in English about all these things, even my feelings for her. When I think about it, it all feels like a dream. I’m really grateful to have you as my teacher in my first year of college. And I’ll always remember what you taught us in class.</p>
+      </div>
+
+      <!-- EDIT: signature -->
+      <p class="letter-signature" id="letterSignature">Yours sincerely,<br>
+        Ling Chen</p>
+    </div>
+
+    <span class="snow-watermark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </article>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document;
+  var body = root.body;
+  var intro = root.getElementById("intro");
+  var openBtn = root.getElementById("openEnvelopeBtn");
+  var envelope = root.getElementById("envelope");
+  var letterLayer = root.getElementById("letterLayer");
+  var letterScroll = root.getElementById("letterScroll");
+  var closeBtn = root.getElementById("closeBtn");
+  var musicBtn = root.getElementById("musicBtn");
+  var state = "closed";
+  var timers = [];
+
+  function later(fn, ms) {
+    var id = window.setTimeout(function () {
+      timers = timers.filter(function (item) { return item !== id; });
+      fn();
+    }, ms);
+    timers.push(id);
+    return id;
+  }
+
+  function focusQuietly(el) {
+    if (!el) return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch (err) {
+      try { el.focus(); } catch (err2) { /* noop */ }
+    }
+  }
+
+  /* ---------- Snow and stars ---------- */
+
+  function makeSky() {
+    var snowfield = root.getElementById("snowfield");
+    var starfield = root.getElementById("starfield");
+    var i;
+    var count;
+    var flake;
+
+    if (starfield) {
+      for (i = 0; i < 34; i += 1) {
+        var star = root.createElement("span");
+        var size = 1 + Math.random() * 1.6;
+        star.className = "star";
+        star.style.left = (Math.random() * 98 + 1).toFixed(2) + "%";
+        star.style.top = (Math.random() * 68 + 2).toFixed(2) + "%";
+        star.style.width = size.toFixed(2) + "px";
+        star.style.height = size.toFixed(2) + "px";
+        star.style.animationDuration = (2.6 + Math.random() * 3.2).toFixed(2) + "s";
+        star.style.animationDelay = (-Math.random() * 5).toFixed(2) + "s";
+        starfield.appendChild(star);
+      }
+    }
+
+    if (!snowfield) return;
+    count = window.innerWidth < 600 ? 36 : 52;
+
+    for (i = 0; i < count; i += 1) {
+      flake = root.createElement("span");
+      flake.className = "snowflake";
+      flake.textContent = Math.random() < 0.76 ? "❄" : "·";
+      flake.style.left = (Math.random() * 100).toFixed(2) + "%";
+      flake.style.fontSize = (6 + Math.random() * 12).toFixed(1) + "px";
+      flake.style.opacity = (0.24 + Math.random() * 0.62).toFixed(2);
+      flake.style.animationDuration = (8 + Math.random() * 11).toFixed(1) + "s";
+      flake.style.animationDelay = (-Math.random() * 20).toFixed(1) + "s";
+      flake.style.setProperty("--drift", (Math.random() * 90 - 45).toFixed(0) + "px");
+      snowfield.appendChild(flake);
+    }
+  }
+
+  /* ---------- Music: a small music-box Jingle Bells ---------- */
+
+  var Music = (function () {
+    var Ctor = window.AudioContext || window.webkitAudioContext;
+    var ctx = null;
+    var master = null;
+    var timer = null;
+    var playing = false;
+    var nextTime = 0;
+    var step = 0;
+    var BEAT = 0.46;
+
+    var SEQ = [
+      [64, 1], [64, 1], [64, 2],
+      [64, 1], [64, 1], [64, 2],
+      [64, 1], [67, 1], [60, 1], [62, 1],
+      [64, 4],
+      [65, 1], [65, 1], [65, 1.5], [65, 0.5],
+      [65, 1], [64, 1], [64, 1], [64, 1],
+      [64, 1], [62, 1], [62, 1], [62, 1],
+      [62, 2], [67, 2],
+      [64, 1], [64, 1], [64, 2],
+      [64, 1], [64, 1], [64, 2],
+      [64, 1], [67, 1], [60, 1], [62, 1],
+      [64, 4],
+      [65, 1], [65, 1], [65, 1.5], [65, 0.5],
+      [67, 1], [67, 1], [65, 1], [62, 1],
+      [60, 4],
+      [0, 2]
+    ];
+
+    function hz(note) {
+      return 440 * Math.pow(2, (note - 69) / 12);
+    }
+
+    function partial(freq, type, level, when, length) {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, when);
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(level, when + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + length);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(when);
+      osc.stop(when + length + 0.05);
+    }
+
+    function schedule(note, when, beats) {
+      var freq = hz(note);
+      var held = Math.max(0.3, beats * BEAT);
+      partial(freq, "triangle", 0.2, when, held + 0.3);
+      partial(freq * 2, "sine", 0.045, when, held + 0.12);
+    }
+
+    function tick() {
+      if (!playing || !ctx) return;
+      var horizon = ctx.currentTime + 1.25;
+      var guard = 0;
+      while (nextTime < horizon && guard < 36) {
+        var item = SEQ[step % SEQ.length];
+        var length = item[1] * BEAT;
+        if (item[0] > 0) schedule(item[0], nextTime, item[1]);
+        nextTime += length;
+        step += 1;
+        guard += 1;
+      }
+    }
+
+    function start() {
+      if (playing) return true;
+      if (!Ctor) return false;
+      try {
+        if (!ctx) ctx = new Ctor();
+        if (ctx.state === "suspended" && ctx.resume) {
+          var resumed = ctx.resume();
+          if (resumed && resumed.catch) resumed.catch(function () {});
+        }
+        var now = ctx.currentTime;
+        master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.exponentialRampToValueAtTime(0.55, now + 0.3);
+        master.connect(ctx.destination);
+        playing = true;
+        step = 0;
+        nextTime = now + 0.08;
+        tick();
+        timer = window.setInterval(tick, 220);
+        return true;
+      } catch (err) {
+        playing = false;
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+        if (master) {
+          try { master.disconnect(); } catch (err2) { /* noop */ }
+          master = null;
+        }
+        return false;
+      }
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+      playing = false;
+      if (master && ctx) {
+        var old = master;
+        master = null;
+        try {
+          var now = ctx.currentTime;
+          old.gain.cancelScheduledValues(now);
+          old.gain.setValueAtTime(Math.max(old.gain.value, 0.0001), now);
+          old.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          window.setTimeout(function () {
+            try { old.disconnect(); } catch (err) { /* noop */ }
+          }, 500);
+        } catch (err3) { /* noop */ }
+      }
+    }
+
+    return {
+      start: start,
+      stop: stop,
+      isPlaying: function () { return playing; },
+      supported: !!Ctor
+    };
+  })();
+
+  function setMusicState(on) {
+    musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    musicBtn.setAttribute("aria-label", on ? "Pause Christmas music" : "Play Christmas music");
+    musicBtn.setAttribute("data-playing", on ? "true" : "false");
+  }
+
+  function toggleMusic() {
+    if (Music.isPlaying()) {
+      Music.stop();
+      setMusicState(false);
+    } else {
+      setMusicState(Music.start());
+    }
+  }
+
+  /* ---------- Open / close transition ---------- */
+
+  function openLetter() {
+    if (state !== "closed") return;
+    state = "opening";
+    openBtn.disabled = true;
+    if (root.activeElement === openBtn) openBtn.blur();
+
+    envelope.classList.add("is-opening");
+    body.classList.add("letter-open");
+
+    /* The first music start is inside the user's tap on the envelope. */
+    try {
+      setMusicState(Music.start());
+    } catch (err) {
+      setMusicState(false);
+    }
+
+    later(function () {
+      intro.classList.add("is-hidden");
+      intro.setAttribute("aria-hidden", "true");
+      later(function () {
+        letterScroll.scrollTop = 0;
+        letterLayer.classList.add("is-open");
+        letterLayer.setAttribute("aria-hidden", "false");
+        state = "open";
+        later(function () {
+          if (state === "open") focusQuietly(closeBtn);
+        }, 20);
+      }, 270);
+    }, 350);
+  }
+
+  function closeLetter() {
+    if (state !== "open") return;
+    state = "closing";
+
+    if (root.activeElement && letterLayer.contains(root.activeElement)) {
+      root.activeElement.blur();
+    }
+    letterLayer.classList.remove("is-open");
+    letterLayer.setAttribute("aria-hidden", "true");
+    body.classList.remove("letter-open");
+    Music.stop();
+    setMusicState(false);
+
+    later(function () {
+      intro.removeAttribute("aria-hidden");
+      intro.classList.remove("is-hidden");
+      later(function () {
+        envelope.classList.remove("is-opening");
+        later(function () {
+          state = "closed";
+          openBtn.disabled = false;
+          focusQuietly(openBtn);
+        }, 580);
+      }, 300);
+    }, 220);
+  }
+
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var touchMoved = false;
+
+  function onEnvelopeTouchStart(event) {
+    if (state !== "closed" || !event.changedTouches || !event.changedTouches.length) return;
+    var touch = event.changedTouches[0];
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+    touchMoved = false;
+  }
+
+  function onEnvelopeTouchMove(event) {
+    if (state !== "closed" || !event.changedTouches || !event.changedTouches.length) return;
+    var touch = event.changedTouches[0];
+    if (Math.abs(touch.clientX - touchStartX) > 14 || Math.abs(touch.clientY - touchStartY) > 14) {
+      touchMoved = true;
+    }
+  }
+
+  function onEnvelopeTouchEnd(event) {
+    if (state !== "closed" || touchMoved) return;
+    var touch = event.changedTouches && event.changedTouches[0];
+    if (!touch) return;
+    if (Math.abs(touch.clientX - touchStartX) <= 14 && Math.abs(touch.clientY - touchStartY) <= 14) {
+      openLetter();
+    }
+  }
+
+  openBtn.addEventListener("click", openLetter);
+  closeBtn.addEventListener("click", closeLetter);
+  musicBtn.addEventListener("click", toggleMusic);
+
+  /* Touch events are attached directly as a fallback for mobile WebViews. */
+  openBtn.addEventListener("touchstart", onEnvelopeTouchStart, false);
+  openBtn.addEventListener("touchmove", onEnvelopeTouchMove, false);
+  openBtn.addEventListener("touchend", onEnvelopeTouchEnd, false);
+  openBtn.addEventListener("touchcancel", function () {
+    touchMoved = true;
+  }, false);
+
+  root.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && state === "open") {
+      closeLetter();
+    }
+  });
+
+  letterLayer.addEventListener("keydown", function (event) {
+    if (event.key !== "Tab" || state !== "open") return;
+    var focusable = [musicBtn, closeBtn, letterScroll].filter(function (el) {
+      return el && !el.hidden;
+    });
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey) {
+      if (root.activeElement === first || !letterLayer.contains(root.activeElement)) {
+        event.preventDefault();
+        focusQuietly(last);
+      }
+    } else if (root.activeElement === last) {
+      event.preventDefault();
+      focusQuietly(first);
+    }
+  });
+
+  makeSky();
+  musicBtn.hidden = !Music.supported;
+  setMusicState(false);
+})();
+</script>
+
+</body>
+</html>
